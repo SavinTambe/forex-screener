@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Forex Screener</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0f1420;--panel:#171e2e;--line:#273149;--txt:#e6ebf5;--mut:#93a0ba;--buy:#1f9d6b;--sell:#d6455d;--wait:#d99a2b;--done:#4b6fb5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px}
+.top{display:flex;align-items:center;gap:8px}
+h1{font-size:18px;margin:0;flex:1}
+button{background:#22304a;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+button.primary{background:#1f6f52;border-color:#1f9d6b}
+button:disabled{opacity:.5}
+.meta{color:var(--mut);font-size:12px;margin-top:4px}
+.age.old{color:#f3c878}
+main{padding:12px 14px 40px;max-width:760px;margin:0 auto}
+.banner{border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px}
+.banner.red{background:#4a1520;border:1px solid var(--sell)}
+.banner.amber{background:#3d2c0c;border:1px solid var(--wait)}
+.banner.blue{background:#14284a;border:1px solid var(--done)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.card.dim{opacity:.65}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sym{font-size:18px;font-weight:700}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px}
+.tag.green{background:#123d2c;color:#7fe0b5}.tag.amber{background:#3d2c0c;color:#f3c878}.tag.grey{background:#2a3146;color:var(--mut)}
+.ch a{margin-left:auto;color:#8fb4ff;font-size:13px;text-decoration:none}
+.sub{color:var(--mut);font-size:12px;margin:3px 0 9px}
+.act{font-weight:600;padding:9px 10px;border-radius:8px;background:#121828;border-left:4px solid #5b6680}
+.act.buy{border-color:var(--buy);color:#7fe0b5}.act.sell{border-color:var(--sell);color:#ff9bab}
+.act.wait{border-color:var(--wait);color:#f3c878}.act.done{border-color:var(--done);color:#a9c1f0}.act.skip{color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.nums div{background:#121828;border-radius:8px;padding:6px 8px;font-weight:600}
+.nums span{display:block;color:var(--mut);font-size:11px;font-weight:400;text-transform:uppercase}
+.note{color:var(--mut);font-size:12px;margin-top:7px}
+.news{color:#f3c878;font-size:13px;margin-top:7px}
+details{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+summary{cursor:pointer;color:#8fb4ff;font-weight:600}
+.mini{border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+.mini b{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13px}td{padding:4px 2px;border-bottom:1px solid var(--line)}
+footer{color:var(--mut);font-size:12px;margin-top:20px}
+footer a{color:#8fb4ff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9}
+.modal.show{display:flex}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;width:min(92vw,480px)}
+.box input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b1020;color:var(--txt);margin:8px 0}
+.status{font-size:13px;color:#f3c878;margin-top:6px;min-height:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Forex Screener</h1>
+    <button id="btnRefresh" title="Reload the latest scan">⟳</button>
+    <button id="btnScan" class="primary">▶ Scan now</button>
+    <button id="btnSet" title="Settings">⚙</button>
+  </div>
+  <div class="meta" id="meta">Loading…</div>
+  <div class="status" id="status"></div>
+</header>
+<main>
+  <div id="banners"></div>
+  <div id="cards"></div>
+  <details id="watch"><summary>Watch only – other setups (no tested edge)</summary><div id="others"></div></details>
+  <details><summary>Sessions &amp; news today</summary><div id="sess"></div></details>
+  <footer>
+    <p>Enter only on a 5-minute candle <b>close</b> beyond the entry. Set stop and target at once. Lots / Risk / Reward are shown for 0.01 lot.</p>
+    <p id="src"></p>
+    <p><a href="dashboard.html" target="_blank">Open full dashboard</a> · Educational tool, not investment advice.</p>
+  </footer>
+</main>
+
+<div class="modal" id="modal"><div class="box">
+  <b>Settings</b>
+  <p style="font-size:13px;color:var(--mut)">"Scan now" needs a GitHub fine-grained token for this one repository with <b>Actions: Read and write</b>. It is stored only on this phone.</p>
+  <form onsubmit="return false"><input type="text" name="username" value="github" autocomplete="username" style="display:none"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"></form>
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button id="tokClear">Remove</button><button id="tokClose">Cancel</button><button id="tokSave" class="primary">Save</button>
+  </div>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let data = null;
+
+function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k, v);}catch(e){ return null; } }
+
+// owner/repo from the GitHub Pages address: https://owner.github.io/repo/
+function repoInfo(){
+  const owner = location.hostname.split(".")[0];
+  const repo = location.pathname.split("/").filter(Boolean)[0] || "forex-screener";
+  return {owner, repo};
+}
+
+function cls(a){
+  if (a.startsWith("STOP FOR TODAY")) return "skip";
+  if (/^(DONE|IN TRADE|TARGET REACHED|STOP REACHED)/.test(a)) return "done";
+  if (/^(SKIP|NO )/.test(a)) return "skip";
+  if (/^BUY/.test(a)) return "buy";
+  if (/^SELL/.test(a)) return "sell";
+  if (/^(WAIT|PLAN|TRIGGERED)/.test(a)) return "wait";
+  return "skip";
+}
+
+function ageText(iso){
+  if (!iso) return {t:"", old:false};
+  const m = Math.round((Date.now() - new Date(iso).getTime())/60000);
+  return {t: m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.floor(m/60) + " h " + (m%60) + " min ago", old: m > 20};
+}
+
+function card(r){
+  const a = r.Action || "";
+  const showNums = r.Entry && !/^(SKIP|NO |PLAN|DONE|TARGET REACHED|STOP REACHED)/.test(a);
+  const nums = showNums ? `<div class="nums">
+      <div><span>Entry</span>${esc(r.Entry)}</div><div><span>Stop</span>${esc(r.Stop)}</div><div><span>Target</span>${esc(r.Target)}</div>
+      <div><span>Lots</span>${esc(r.Lots||"-")}</div><div><span>Risk</span>$${esc(r["Risk $"]||"-")}</div><div><span>Reward</span>$${esc(r["Reward $"]||"-")}</div></div>` : "";
+  const news = String(r.News||"").startsWith("⚠") ? `<div class="news">${esc(r.News)}</div>` : "";
+  const notes = (r.Notes||"").split("; ").filter(n => /^(Move stop|Time exit|Narrow|Stop already)/.test(n)).map(n => `<div class="note">${esc(n)}</div>`).join("");
+  return `<div class="card ${r.tag_color==="grey"?"dim":""}">
+    <div class="ch"><span class="sym">${esc(r.Symbol)}</span><span class="tag ${esc(r.tag_color)}">${esc(r.tag)}</span>
+      <a href="${esc(r.Chart)}" target="_blank" rel="noopener">chart ↗</a></div>
+    <div class="sub">${esc(r.Setup)} · ${esc(r["Window (IST)"])}<br>${esc(r.variant)}</div>
+    <div class="act ${cls(a)}">${esc(a)}</div>${nums}${news}${notes}</div>`;
+}
+
+function render(){
+  if (!data) return;
+  const ag = ageText(data.generated_utc);
+  $("meta").innerHTML = data.generated_ist
+    ? `${esc(data.mode)} · ${esc(data.session||"")} · scan ${esc(data.generated_ist)} <span class="age ${ag.old?"old":""}">(${ag.t})</span><br>Cloud feed (Twelve Data) - check levels on your MT5 chart before entering`
+    : "No scan yet";
+  let b = "";
+  if (data.error) b += `<div class="banner red">${esc(data.error)}</div>`;
+  (data.banners||[]).forEach(t => { if (!/^Cloud data/.test(t)) b += `<div class="banner ${/STOP|FAILED|ERROR/.test(t)?"red":"amber"}">${esc(t)}</div>`; });
+  $("banners").innerHTML = b;
+  const rows = data.rows || [];
+  $("cards").innerHTML = rows.filter(r => r.plan).map(card).join("") || "<p>No plan setups in this scan.</p>";
+  const others = rows.filter(r => !r.plan);
+  $("others").innerHTML = others.map(r => `<div class="mini"><b>${esc(r.Symbol)}</b> · ${esc(r.Setup)} <span class="tag ${esc(r.tag_color)}">${esc(r.tag)}</span><br>${esc(r.Action)}</div>`).join("");
+  $("watch").style.display = others.length ? "" : "none";
+  const s = (data.sessions||[]).map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join("");
+  const n = (data.news||[]).map(x => `<li>${esc(x)}</li>`).join("") || "<li>No high-impact USD/EUR/GBP events found.</li>";
+  $("sess").innerHTML = `<table><tr><td><b>Session</b></td><td><b>Start IST</b></td><td><b>End IST</b></td></tr>${s}</table><p><b>News</b></p><ul>${n}</ul>`;
+  $("src").textContent = "Data: " + (data.data_src || "");
+}
+
+async function load(quiet){
+  try{
+    const r = await fetch("latest.json?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    data = await r.json();
+    store("lastScan", JSON.stringify(data));
+    render();
+    if (!quiet) $("status").textContent = "";
+    return data;
+  }catch(e){
+    const c = store("lastScan");
+    if (c && !data){ try{ data = JSON.parse(c); render(); }catch(_){} }
+    if (!quiet) $("status").textContent = "Could not load the latest scan (" + e.message + "). Showing the last one saved on this phone.";
+    return null;
+  }
+}
+
+async function scanNow(){
+  const tok = store("ghToken");
+  if (!tok){ openSettings(); $("status").textContent = "Add your GitHub token first (⚙)."; return; }
+  const {owner, repo} = repoInfo();
+  const before = data && data.generated_utc;
+  $("btnScan").disabled = true;
+  $("status").textContent = "Starting a fresh scan on GitHub…";
+  try{
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/workflows/scan.yml/dispatches`, {
+      method:"POST", headers:{"Authorization":"Bearer " + tok, "Accept":"application/vnd.github+json", "Content-Type":"application/json"},
+      body: JSON.stringify({ref:"main"})});
+    if (r.status !== 204){
+      const t = await r.text();
+      throw new Error(r.status === 401 || r.status === 403 || r.status === 404 ? "token rejected - check it has Actions: Read and write for " + repo : "GitHub said " + r.status + " " + t.slice(0,120));
+    }
+    const t0 = Date.now();
+    while (Date.now() - t0 < 7*60*1000){
+      const sec = Math.round((Date.now()-t0)/1000);
+      $("status").textContent = `Scanning… ${sec}s (usually 1–3 min)`;
+      await new Promise(res => setTimeout(res, 15000));
+      const d = await load(true);
+      if (d && d.generated_utc && d.generated_utc !== before){ $("status").textContent = "Fresh scan loaded."; setTimeout(()=>$("status").textContent="", 4000); break; }
+      if (d && d.error && d.error.includes("FAILED") && (!before || d.generated_utc === before)) { /* keep waiting a bit; failure message may be from this run */ }
+    }
+    if (data && data.generated_utc === before) $("status").textContent = "No new scan yet - GitHub may be busy. Tap ⟳ in a minute.";
+  }catch(e){
+    $("status").textContent = "Scan now failed: " + e.message;
+  }finally{ $("btnScan").disabled = false; }
+}
+
+function openSettings(){ $("tok").value = store("ghToken") || ""; $("modal").classList.add("show"); }
+$("btnSet").onclick = openSettings;
+$("tokClose").onclick = () => $("modal").classList.remove("show");
+$("tokSave").onclick = () => { const v = $("tok").value.trim(); if (v) store("ghToken", v); $("modal").classList.remove("show"); $("status").textContent = v ? "Token saved on this phone." : ""; };
+$("tokClear").onclick = () => { store("ghToken", null); $("tok").value=""; $("modal").classList.remove("show"); $("status").textContent = "Token removed."; };
+$("btnRefresh").onclick = () => { $("status").textContent = "Refreshing…"; load(false).then(d => { if (d) $("status").textContent = ""; }); };
+$("btnScan").onclick = scanNow;
+
+load(false);
+setInterval(() => { if (document.visibilityState === "visible") load(true); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(true); });
+setInterval(render, 30000);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

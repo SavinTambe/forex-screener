@@ -1,0 +1,6 @@
+site/
+__pycache__/
+output/*
+!output/backtest_results.json
+twelvedata_key.txt
+email_settings.ini

@@ -1,0 +1,21 @@
+name: Keep schedule alive
+# GitHub pauses scheduled workflows after 60 days without repository activity.
+# This makes a tiny commit once a month so the 10-minute scans keep running.
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          date -u > .keepalive
+          git config user.name "keepalive-bot"
+          git config user.email "keepalive-bot@users.noreply.github.com"
+          git add .keepalive
+          git commit -m "keepalive" || echo "nothing to commit"
+          git push
