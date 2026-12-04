@@ -179,6 +179,7 @@ import html
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import time
@@ -1508,12 +1509,15 @@ COLUMN_HELP = [
 ]
 
 
+TABLE_COLS = ["Action", "Symbol", "Setup", "Window (IST)", "Entry", "Stop", "Target", "Lots", "Risk $", "Risk pips",
+              "Reward $", "Range High", "Range Low", "Range pips", "Range % dATR", "Daily ATR", "Max stop pips",
+              "Spread pips", "M15 trend", "DXY", "Activity", "Prev Day H/L", "Pivot", "Price", "News", "Notes",
+              "Status", "Score", "Chart"]
+
+
 def render_html(ctx, rows):
     e = html.escape
-    cols = ["Action", "Symbol", "Setup", "Window (IST)", "Entry", "Stop", "Target", "Lots", "Risk $", "Risk pips",
-            "Reward $", "Range High", "Range Low", "Range pips", "Range % dATR", "Daily ATR", "Max stop pips",
-            "Spread pips", "M15 trend", "DXY", "Activity", "Prev Day H/L", "Pivot", "Price", "News", "Notes",
-            "Status", "Score", "Chart"]
+    cols = TABLE_COLS
 
     def cls(a):
         if a.startswith("STOP FOR TODAY"):
@@ -1724,7 +1728,11 @@ def main():
     ap.add_argument("--email", action="store_true", help="email the result (needs email_settings.ini)")
     ap.add_argument("--source", choices=["MT5", "TWELVEDATA", "SIM"], help="override DATA_SOURCE")
     ap.add_argument("--json", help="also write a JSON summary for the phone app to this path")
+    ap.add_argument("--outdir", help="write dashboard/CSV to this folder instead of output/ (used by phone sync)")
+    ap.add_argument("--no-history", action="store_true", help="don't save a copy in output/history/")
     args = ap.parse_args()
+    res_dir = os.path.abspath(args.outdir) if args.outdir else OUT_DIR
+    os.makedirs(res_dir, exist_ok=True)
     if args.source:
         DATA_SOURCE = args.source
     if args.sim:
@@ -1866,8 +1874,8 @@ def main():
     )
     html_txt = render_html(ctx, rows)
     stamp = now_utc.tz_convert(IST).strftime("%Y-%m-%d_%H%M")
-    p_html = os.path.join(OUT_DIR, "forex_dashboard.html")
-    p_csv = os.path.join(OUT_DIR, "forex_screener_latest.csv")
+    p_html = os.path.join(res_dir, "forex_dashboard.html")
+    p_csv = os.path.join(res_dir, "forex_screener_latest.csv")
     with open(p_html, "w", encoding="utf-8") as f:
         f.write(html_txt)
     cols = [k for k in rows[0].keys() if not k.startswith("_")] if rows else []
@@ -1880,8 +1888,9 @@ def main():
         write_app_json(args.json, now_utc, mode, trade_day, mode_txt, data_src, rows, banners, sessions=ctx["sessions"],
                        events=events)
     tag = "_SIM" if DATA_SOURCE == "SIM" else ""
-    shutil.copy(p_html, os.path.join(OUT_DIR, "history", f"forex_dashboard_{stamp}{tag}.html"))
-    shutil.copy(p_csv, os.path.join(OUT_DIR, "history", f"forex_screener_{stamp}{tag}.csv"))
+    if not args.no_history:
+        shutil.copy(p_html, os.path.join(OUT_DIR, "history", f"forex_dashboard_{stamp}{tag}.html"))
+        shutil.copy(p_csv, os.path.join(OUT_DIR, "history", f"forex_screener_{stamp}{tag}.csv"))
     print(f"\nSaved:\n  {p_html}\n  {p_csv}")
     for r in sorted(rows, key=lambda r: -r["Score"]):
         print(f"  {r['Symbol']:7} {r['Setup'][:32]:32} | {r['Action']}")
@@ -2007,8 +2016,7 @@ def write_app_json(path, now_utc, mode, trade_day, mode_txt, data_src, rows, ban
         if bt["expectancy_r"] > 0:
             return ("amber", f"weak edge {bt['expectancy_r']:+.2f}R / {bt['trades']} trades")
         return ("grey", f"no edge in back-test ({bt['expectancy_r']:+.2f}R)")
-    keep = ["Action", "Symbol", "Setup", "Window (IST)", "Side", "Entry", "Stop", "Target", "Lots", "Risk $", "Risk pips",
-            "Reward $", "Range High", "Range Low", "Spread pips", "M15 trend", "DXY", "News", "Notes", "Status", "Price", "Chart"]
+    keep = TABLE_COLS + ["Side"]
     out_rows = []
     for r in sorted(rows, key=lambda r: -r["Score"]):
         d = {k: r.get(k, "") for k in keep}
@@ -2017,8 +2025,12 @@ def write_app_json(path, now_utc, mode, trade_day, mode_txt, data_src, rows, ban
         d["variant"] = r.get("_variant", "")
         d["tag_color"], d["tag"] = tag(r)
         out_rows.append(d)
+    # the phone page is public: hide most of the MT5 account number
+    data_src = re.sub(r"#(\d+)(\d{3})\b", lambda m: "#" + "*" * len(m.group(1)) + m.group(2), str(data_src or ""))
     js = dict(generated_utc=now_utc.isoformat(), generated_ist=ist_full(now_utc), mode=mode, mode_txt=mode_txt,
               trade_day=trade_day.strftime("%a %d %b %Y"), data_src=data_src, session=session_now(now_utc),
+              source=("laptop" if DATA_SOURCE == "MT5" else "cloud" if DATA_SOURCE == "TWELVEDATA" else "sim"),
+              table_cols=TABLE_COLS,
               banners=[t for _, t in banners], rows=out_rows, error=error,
               sessions=[list(x) for x in (sessions or [])],
               news=[f"{ist(e['ts'])} IST - {e['ccy']} {e['title']}" for e in (events or [])])
@@ -2029,8 +2041,9 @@ def write_app_json(path, now_utc, mode, trade_day, mode_txt, data_src, rows, ban
 
 
 def write_error_page(msg, now_utc, args):
-    os.makedirs(OUT_DIR, exist_ok=True)
-    p = os.path.join(OUT_DIR, "forex_dashboard.html")
+    out = os.path.abspath(args.outdir) if getattr(args, "outdir", None) else OUT_DIR
+    os.makedirs(out, exist_ok=True)
+    p = os.path.join(out, "forex_dashboard.html")
     with open(p, "w", encoding="utf-8") as f:
         f.write(f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Forex Screener - error</title></head>
 <body style="font-family:Segoe UI,Arial;background:#0f1420;color:#e6ebf5;padding:30px">

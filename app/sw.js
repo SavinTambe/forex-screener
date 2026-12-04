@@ -1,5 +1,5 @@
 // App shell cached for offline start; scan data (latest.json, dashboard.html) always fetched fresh from the network.
-const CACHE = "forex-screener-v1";
+const CACHE = "forex-screener-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

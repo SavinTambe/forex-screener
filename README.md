@@ -8,3 +8,14 @@ Opening-range setups for **EURUSD** and **XAUUSD** (gold), shown as a phone app 
 - Cloud prices can differ slightly from an MT5 broker; check levels on your own chart before entering.
 
 Educational tool, not investment advice.
+
+## Laptop MT5 → phone (identical results)
+
+`laptop_sync.py` runs hidden on the laptop (started by **Setup Phone Sync.bat**). Mon–Fri 08:15–22:45 IST it runs the
+normal MT5 screener every 10 minutes and uploads `data/laptop.json` + `data/dashboard.html`; it also answers the app's
+**Scan now** within ~20 s. The workflow publishes the laptop's scan whenever it is less than 20 minutes old. Only when the
+laptop is off/asleep (or doesn't answer Scan now within 3 min) does the cloud scan with Twelve Data, labelled
+*Cloud backup – may differ from laptop*.
+
+Laptop token (`github_token.txt`, never committed): fine-grained, this repo only, **Contents: Read and write** +
+**Actions: Read-only**.

@@ -11,50 +11,79 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#0f1420;--panel:#171e2e;--line:#273149;--txt:#e6ebf5;--mut:#93a0ba;--buy:#1f9d6b;--sell:#d6455d;--wait:#d99a2b;--done:#4b6fb5}
+:root{--bg:#0f1420;--panel:#171e2e;--panel2:#121828;--line:#273149;--txt:#e6ebf5;--mut:#93a0ba;--buy:#1f9d6b;--sell:#d6455d;--wait:#d99a2b;--done:#4b6fb5;--link:#8fb4ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px 0}
 .top{display:flex;align-items:center;gap:8px}
 h1{font-size:18px;margin:0;flex:1}
 button{background:#22304a;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
 button.primary{background:#1f6f52;border-color:#1f9d6b}
 button:disabled{opacity:.5}
-.meta{color:var(--mut);font-size:12px;margin-top:4px}
-.age.old{color:#f3c878}
-main{padding:12px 14px 40px;max-width:760px;margin:0 auto}
+.srcline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--mut)}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.badge.laptop{background:#123d2c;color:#7fe0b5;border:1px solid #1f9d6b}
+.badge.cloud{background:#3d2c0c;color:#f3c878;border:1px solid var(--wait)}
+.badge.sim{background:#4a1520;color:#ff9bab}
+.age.old{color:#f3c878;font-weight:600}
+.status{font-size:13px;color:#f3c878;min-height:0;margin-top:4px}
+.status:empty{display:none}
+.tabs{display:flex;gap:4px;margin-top:8px}
+.tabs button{flex:1;border:none;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);padding:9px 4px;font-weight:600}
+.tabs button.on{color:var(--txt);border-bottom-color:#1f9d6b}
+.tabs .cnt{font-size:11px;background:#22304a;border-radius:10px;padding:1px 6px;margin-left:4px;color:var(--mut)}
+main{padding:10px 14px 40px;max-width:820px;margin:0 auto}
+main.wide{max-width:none}
 .banner{border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px}
 .banner.red{background:#4a1520;border:1px solid var(--sell)}
 .banner.amber{background:#3d2c0c;border:1px solid var(--wait)}
 .banner.blue{background:#14284a;border:1px solid var(--done)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
-.card.dim{opacity:.65}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.chips button{padding:5px 11px;font-size:13px;border-radius:20px}
+.chips button.on{background:#2c4a78;border-color:#4b6fb5}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:18px 0 4px}
+h2 small{text-transform:none;letter-spacing:0;font-weight:400}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card.plan{border-color:#2f5d4b}
+.card.watch{border-style:dashed}
 .ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sym{font-size:18px;font-weight:700}
+.side{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px}
+.side.BUY{background:#123d2c;color:#7fe0b5}.side.SELL{background:#4a1520;color:#ff9bab}
 .tag{font-size:11px;padding:2px 8px;border-radius:20px}
-.tag.green{background:#123d2c;color:#7fe0b5}.tag.amber{background:#3d2c0c;color:#f3c878}.tag.grey{background:#2a3146;color:var(--mut)}
-.ch a{margin-left:auto;color:#8fb4ff;font-size:13px;text-decoration:none}
+.tag.green{background:#123d2c;color:#7fe0b5}.tag.amber{background:#3d2c0c;color:#f3c878}.tag.grey{background:#2a3146;color:#b5c0d6}
+.ch a{margin-left:auto;color:var(--link);font-size:13px;text-decoration:none}
 .sub{color:var(--mut);font-size:12px;margin:3px 0 9px}
-.act{font-weight:600;padding:9px 10px;border-radius:8px;background:#121828;border-left:4px solid #5b6680}
+.act{font-weight:600;padding:9px 10px;border-radius:8px;background:var(--panel2);border-left:4px solid #5b6680}
 .act.buy{border-color:var(--buy);color:#7fe0b5}.act.sell{border-color:var(--sell);color:#ff9bab}
 .act.wait{border-color:var(--wait);color:#f3c878}.act.done{border-color:var(--done);color:#a9c1f0}.act.skip{color:var(--mut)}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.nums div{background:#121828;border-radius:8px;padding:6px 8px;font-weight:600}
-.nums span{display:block;color:var(--mut);font-size:11px;font-weight:400;text-transform:uppercase}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.nums div{background:var(--panel2);border-radius:8px;padding:6px 8px;font-weight:600;font-variant-numeric:tabular-nums}
+.nums span{display:block;color:var(--mut);font-size:10.5px;font-weight:400;text-transform:uppercase}
 .note{color:var(--mut);font-size:12px;margin-top:7px}
 .news{color:#f3c878;font-size:13px;margin-top:7px}
-details{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-summary{cursor:pointer;color:#8fb4ff;font-weight:600}
-.mini{border-top:1px solid var(--line);padding:8px 0;font-size:13px}
-.mini b{font-size:14px}
-table{border-collapse:collapse;width:100%;font-size:13px}td{padding:4px 2px;border-bottom:1px solid var(--line)}
+.more{margin-top:8px;font-size:13px}
+.more summary{cursor:pointer;color:var(--link);font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:6px;font-size:12.5px}
+.kv b{color:var(--mut);font-weight:400;white-space:nowrap}
+.empty{color:var(--mut);padding:10px 0}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:calc(100vh - 210px)}
+table.full{border-collapse:separate;border-spacing:0;font-size:12.5px;white-space:nowrap}
+table.full th{position:sticky;top:0;background:#1d2539;color:var(--mut);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);cursor:pointer;z-index:2}
+table.full td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.full td.a{white-space:normal;min-width:200px;font-weight:600}
+table.full td.a.buy{color:#7fe0b5}table.full td.a.sell{color:#ff9bab}table.full td.a.wait{color:#f3c878}table.full td.a.done{color:#a9c1f0}table.full td.a.skip{color:var(--mut)}
+table.full td.n{white-space:normal;min-width:260px;color:var(--mut)}
+table.full tr.plan td:first-child{box-shadow:inset 3px 0 0 #1f9d6b}
+table.full a{color:var(--link)}
+table.small{border-collapse:collapse;width:100%;font-size:13px}table.small td{padding:4px 2px;border-bottom:1px solid var(--line)}
 footer{color:var(--mut);font-size:12px;margin-top:20px}
-footer a{color:#8fb4ff}
+footer a{color:var(--link)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9}
 .modal.show{display:flex}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;width:min(92vw,480px)}
 .box input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b1020;color:var(--txt);margin:8px 0}
-.status{font-size:13px;color:#f3c878;margin-top:6px;min-height:18px}
 </style>
 </head>
 <body>
@@ -65,16 +94,22 @@ footer a{color:#8fb4ff}
     <button id="btnScan" class="primary">▶ Scan now</button>
     <button id="btnSet" title="Settings">⚙</button>
   </div>
-  <div class="meta" id="meta">Loading…</div>
+  <div class="srcline" id="srcline">Loading…</div>
   <div class="status" id="status"></div>
+  <div class="tabs">
+    <button data-tab="plan" class="on">Plan<span class="cnt" id="cPlan"></span></button>
+    <button data-tab="all">All setups<span class="cnt" id="cAll"></span></button>
+    <button data-tab="table">Table</button>
+  </div>
 </header>
-<main>
+<main id="main">
   <div id="banners"></div>
-  <div id="cards"></div>
-  <details id="watch"><summary>Watch only – other setups (no tested edge)</summary><div id="others"></div></details>
-  <details><summary>Sessions &amp; news today</summary><div id="sess"></div></details>
+  <section id="tab-plan"></section>
+  <section id="tab-all" hidden></section>
+  <section id="tab-table" hidden></section>
   <footer>
     <p>Enter only on a 5-minute candle <b>close</b> beyond the entry. Set stop and target at once. Lots / Risk / Reward are shown for 0.01 lot.</p>
+    <details><summary>Sessions &amp; news today</summary><div id="sess"></div></details>
     <p id="src"></p>
     <p><a href="dashboard.html" target="_blank">Open full dashboard</a> · Educational tool, not investment advice.</p>
   </footer>
@@ -92,18 +127,18 @@ footer a{color:#8fb4ff}
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let data = null;
+const COLS = ["Action","Symbol","Setup","Window (IST)","Entry","Stop","Target","Lots","Risk $","Risk pips","Reward $","Range High","Range Low","Range pips","Range % dATR","Daily ATR","Max stop pips","Spread pips","M15 trend","DXY","Activity","Prev Day H/L","Pivot","Price","News","Notes","Status","Score","Chart"];
+let data = null, tab = "plan", symF = "ALL", sortCol = null, sortDir = 1;
 
 function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k, v);}catch(e){ return null; } }
-
-// owner/repo from the GitHub Pages address: https://owner.github.io/repo/
 function repoInfo(){
-  const owner = location.hostname.split(".")[0];
-  const repo = location.pathname.split("/").filter(Boolean)[0] || "forex-screener";
+  const owner = location.hostname.endsWith("github.io") ? location.hostname.split(".")[0] : "savintambe";
+  const repo = location.hostname.endsWith("github.io") ? (location.pathname.split("/").filter(Boolean)[0] || "forex-screener") : "forex-screener";
   return {owner, repo};
 }
 
 function cls(a){
+  a = a || "";
   if (a.startsWith("STOP FOR TODAY")) return "skip";
   if (/^(DONE|IN TRADE|TARGET REACHED|STOP REACHED)/.test(a)) return "done";
   if (/^(SKIP|NO )/.test(a)) return "skip";
@@ -112,56 +147,147 @@ function cls(a){
   if (/^(WAIT|PLAN|TRIGGERED)/.test(a)) return "wait";
   return "skip";
 }
-
+function ageMin(iso){ return iso ? (Date.now() - new Date(iso).getTime())/60000 : 1e9; }
 function ageText(iso){
-  if (!iso) return {t:"", old:false};
-  const m = Math.round((Date.now() - new Date(iso).getTime())/60000);
-  return {t: m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.floor(m/60) + " h " + (m%60) + " min ago", old: m > 20};
+  const m = Math.round(ageMin(iso));
+  if (!iso) return "";
+  return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.floor(m/60) + " h " + (m%60) + " min ago" : Math.floor(m/1440) + " days ago";
+}
+
+function kvBlock(r){
+  const keys = ["Window (IST)","Risk pips","Range High","Range Low","Range pips","Range % dATR","Daily ATR","Max stop pips","Spread pips","M15 trend","DXY","Activity","Prev Day H/L","Pivot","Price","News","Notes","Status","Score"];
+  return `<details class="more"><summary>All details</summary><div class="kv">${keys.filter(k => r[k] !== undefined && r[k] !== "").map(k => `<b>${esc(k)}</b><span>${esc(r[k])}</span>`).join("")}</div></details>`;
 }
 
 function card(r){
   const a = r.Action || "";
-  const showNums = r.Entry && !/^(SKIP|NO |PLAN|DONE|TARGET REACHED|STOP REACHED)/.test(a);
-  const nums = showNums ? `<div class="nums">
+  const nums = r.Entry ? `<div class="nums">
       <div><span>Entry</span>${esc(r.Entry)}</div><div><span>Stop</span>${esc(r.Stop)}</div><div><span>Target</span>${esc(r.Target)}</div>
-      <div><span>Lots</span>${esc(r.Lots||"-")}</div><div><span>Risk</span>$${esc(r["Risk $"]||"-")}</div><div><span>Reward</span>$${esc(r["Reward $"]||"-")}</div></div>` : "";
+      <div><span>Lots</span>${esc(r.Lots||"-")}</div><div><span>Risk</span>${r["Risk $"]?"$"+esc(r["Risk $"]):"-"}</div><div><span>Reward</span>${r["Reward $"]?"$"+esc(r["Reward $"]):"-"}</div></div>` : "";
   const news = String(r.News||"").startsWith("⚠") ? `<div class="news">${esc(r.News)}</div>` : "";
   const notes = (r.Notes||"").split("; ").filter(n => /^(Move stop|Time exit|Narrow|Stop already)/.test(n)).map(n => `<div class="note">${esc(n)}</div>`).join("");
-  return `<div class="card ${r.tag_color==="grey"?"dim":""}">
-    <div class="ch"><span class="sym">${esc(r.Symbol)}</span><span class="tag ${esc(r.tag_color)}">${esc(r.tag)}</span>
+  const side = r.Side ? `<span class="side ${esc(r.Side)}">${esc(r.Side)}</span>` : "";
+  return `<div class="card ${r.plan?"plan":"watch"}">
+    <div class="ch"><span class="sym">${esc(r.Symbol)}</span>${side}<span class="tag ${esc(r.tag_color)}">${r.plan?"★ ":""}${esc(r.tag)}</span>
       <a href="${esc(r.Chart)}" target="_blank" rel="noopener">chart ↗</a></div>
-    <div class="sub">${esc(r.Setup)} · ${esc(r["Window (IST)"])}<br>${esc(r.variant)}</div>
-    <div class="act ${cls(a)}">${esc(a)}</div>${nums}${news}${notes}</div>`;
+    <div class="sub">${esc(r.Setup)} · ${esc(r["Window (IST)"])}${r.variant?"<br>"+esc(r.variant):""}</div>
+    <div class="act ${cls(a)}">${esc(a)}</div>${nums}${news}${notes}${kvBlock(r)}</div>`;
+}
+
+function chips(rows){
+  const syms = ["ALL", ...new Set(rows.map(r => r.Symbol))];
+  return `<div class="chips">${syms.map(s => `<button data-sym="${esc(s)}" class="${s===symF?"on":""}">${s==="ALL"?"All":esc(s)}</button>`).join("")}</div>`;
+}
+
+function tableHtml(rows){
+  const cols = (data.table_cols && data.table_cols.length) ? data.table_cols : COLS;
+  let rs = rows.slice();
+  if (sortCol){
+    rs.sort((x, y) => {
+      const a = x[sortCol] ?? "", b = y[sortCol] ?? "";
+      const na = parseFloat(String(a).replace(/[^0-9.\-]/g,"")), nb = parseFloat(String(b).replace(/[^0-9.\-]/g,""));
+      return (!isNaN(na) && !isNaN(nb) ? na - nb : String(a).localeCompare(String(b))) * sortDir;
+    });
+  }
+  const head = cols.map(c => `<th data-col="${esc(c)}">${esc(c)}${sortCol===c?(sortDir>0?" ▲":" ▼"):""}</th>`).join("");
+  const body = rs.map(r => `<tr class="${r.plan?"plan":""}">${cols.map(c => {
+    let v = r[c] ?? "";
+    if (c === "Setup") v = (r.plan ? "★ " : "") + v;
+    if (c === "Chart") return `<td><a href="${esc(v)}" target="_blank" rel="noopener">TradingView</a></td>`;
+    if (c === "Action") return `<td class="a ${cls(v)}">${esc(v)}</td>`;
+    if (c === "Notes") return `<td class="n">${esc(v)}</td>`;
+    return `<td>${esc(v)}</td>`;
+  }).join("")}</tr>`).join("");
+  return `<div class="tw"><table class="full"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+    <p class="note">Same columns and order as the laptop's "All setups" table. ★ = plan setup (tested edge). Tap a column name to sort. Scroll sideways for more columns.</p>`;
+}
+
+function renderHeader(){
+  if (!data) return;
+  const src = data.source || (/^MT5/.test(data.data_src||"") ? "laptop" : /Twelve/.test(data.data_src||"") ? "cloud" : "sim");
+  const am = ageMin(data.generated_utc);
+  const badge = src === "laptop" ? `<span class="badge laptop">🖥 Laptop MT5</span>`
+              : src === "cloud" ? `<span class="badge cloud">☁ Cloud backup – may differ from laptop</span>`
+              : `<span class="badge sim">SIMULATED</span>`;
+  $("srcline").innerHTML = data.generated_ist
+    ? `${badge}<span>${esc(data.mode||"")} · ${esc(data.session||"")}</span><span>scan ${esc(data.generated_ist)} <span class="age ${am>20?"old":""}">(${ageText(data.generated_utc)})</span></span>`
+    : "No scan yet";
 }
 
 function render(){
   if (!data) return;
-  const ag = ageText(data.generated_utc);
-  $("meta").innerHTML = data.generated_ist
-    ? `${esc(data.mode)} · ${esc(data.session||"")} · scan ${esc(data.generated_ist)} <span class="age ${ag.old?"old":""}">(${ag.t})</span><br>Cloud feed (Twelve Data) - check levels on your MT5 chart before entering`
-    : "No scan yet";
+  renderHeader();
+  const src = data.source || (/^MT5/.test(data.data_src||"") ? "laptop" : /Twelve/.test(data.data_src||"") ? "cloud" : "sim");
+  const am = ageMin(data.generated_utc);
   let b = "";
   if (data.error) b += `<div class="banner red">${esc(data.error)}</div>`;
-  (data.banners||[]).forEach(t => { if (!/^Cloud data/.test(t)) b += `<div class="banner ${/STOP|FAILED|ERROR/.test(t)?"red":"amber"}">${esc(t)}</div>`; });
+  if (data.note) b += `<div class="banner amber">${esc(data.note)}</div>`;
+  if (src === "cloud") b += `<div class="banner amber">Laptop not available (${esc(data.laptop_status || "no recent laptop scan")}). This is a cloud scan with Twelve Data prices — trades can differ from your laptop/MT5. Check levels on your MT5 chart.</div>`;
+  else if (am > 20 && data.generated_utc) b += `<div class="banner amber">This scan is ${esc(ageText(data.generated_utc))}. Tap ▶ Scan now for a fresh one.</div>`;
+  (data.banners||[]).forEach(t => { if (!/^Cloud data/.test(t)) b += `<div class="banner ${/STOP|FAILED|ERROR|SIMULATED/.test(t)?"red":/windows have closed/.test(t)?"blue":"amber"}">${esc(t)}</div>`; });
   $("banners").innerHTML = b;
+
   const rows = data.rows || [];
-  $("cards").innerHTML = rows.filter(r => r.plan).map(card).join("") || "<p>No plan setups in this scan.</p>";
-  const others = rows.filter(r => !r.plan);
-  $("others").innerHTML = others.map(r => `<div class="mini"><b>${esc(r.Symbol)}</b> · ${esc(r.Setup)} <span class="tag ${esc(r.tag_color)}">${esc(r.tag)}</span><br>${esc(r.Action)}</div>`).join("");
-  $("watch").style.display = others.length ? "" : "none";
+  const plan = rows.filter(r => r.plan), watch = rows.filter(r => !r.plan);
+  $("cPlan").textContent = plan.length; $("cAll").textContent = rows.length;
+
+  $("tab-plan").innerHTML = (plan.map(card).join("") || `<p class="empty">No plan setups in this scan.</p>`)
+    + (watch.length ? `<p class="note">${watch.length} more setups without a tested edge are under <b>All setups</b>.</p>` : "");
+
+  const f = r => symF === "ALL" || r.Symbol === symF;
+  const fp = plan.filter(f), fw = watch.filter(f);
+  $("tab-all").innerHTML = chips(rows)
+    + (fp.length ? `<h2>★ Plan – tested edge <small>(${fp.length})</small></h2>` + fp.map(card).join("") : "")
+    + (fw.length ? `<h2>Watch only – no tested edge <small>(${fw.length})</small></h2><p class="note">Shown for information, exactly as on the laptop. The back-test found no reliable profit in these, so paper-trade only.</p>` + fw.map(card).join("") : "")
+    + (!fp.length && !fw.length ? `<p class="empty">No setups.</p>` : "");
+
+  $("tab-table").innerHTML = chips(rows) + tableHtml(rows.filter(f));
+
   const s = (data.sessions||[]).map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join("");
   const n = (data.news||[]).map(x => `<li>${esc(x)}</li>`).join("") || "<li>No high-impact USD/EUR/GBP events found.</li>";
-  $("sess").innerHTML = `<table><tr><td><b>Session</b></td><td><b>Start IST</b></td><td><b>End IST</b></td></tr>${s}</table><p><b>News</b></p><ul>${n}</ul>`;
+  $("sess").innerHTML = `<table class="small"><tr><td><b>Session</b></td><td><b>Start IST</b></td><td><b>End IST</b></td></tr>${s}</table><p><b>News</b></p><ul>${n}</ul>`;
   $("src").textContent = "Data: " + (data.data_src || "");
 }
 
-async function load(quiet){
+function setTab(t){
+  tab = t; store("tab", t);
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  ["plan","all","table"].forEach(x => $("tab-" + x).hidden = x !== t);
+  $("main").classList.toggle("wide", t === "table");
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-sym]"); if (c){ symF = c.dataset.sym; render(); return; }
+  const h = e.target.closest("th[data-col]"); if (h){ const col = h.dataset.col; sortDir = sortCol === col ? -sortDir : 1; sortCol = col; render(); }
+});
+
+async function fetchPages(){
+  const r = await fetch("latest.json?t=" + Date.now(), {cache:"no-store"});
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+// the laptop's upload straight from GitHub - shows up ~1-2 min before the page is rebuilt
+async function fetchLaptop(){
+  const {owner, repo} = repoInfo(), tok = store("ghToken");
+  const h = {"Accept":"application/vnd.github.raw+json"};
+  if (tok) h.Authorization = "Bearer " + tok;
+  const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/data/laptop.json?ref=main&t=${Date.now()}`, {headers:h, cache:"no-store"});
+  if (!r.ok) return null;
+  const j = await r.json();
+  return (j && j.ok !== false && (j.rows||[]).length) ? Object.assign(j, {source:"laptop"}) : null;
+}
+function newer(a, b){ if (!a) return b; if (!b) return a; return new Date(b.generated_utc||0) > new Date(a.generated_utc||0) ? b : a; }
+
+async function load(quiet, withLaptop){
   try{
-    const r = await fetch("latest.json?t=" + Date.now(), {cache:"no-store"});
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    data = await r.json();
+    const [p, l] = await Promise.all([fetchPages().catch(e => { if (!withLaptop) throw e; return null; }),
+                                      withLaptop ? fetchLaptop().catch(() => null) : null]);
+    const d = newer(p, l);
+    if (!d) throw new Error("no data");
+    const same = data && JSON.stringify(data) === JSON.stringify(d);
+    data = d;
     store("lastScan", JSON.stringify(data));
-    render();
+    if (!same) render(); else renderHeader();
     if (!quiet) $("status").textContent = "";
     return data;
   }catch(e){
@@ -178,7 +304,7 @@ async function scanNow(){
   const {owner, repo} = repoInfo();
   const before = data && data.generated_utc;
   $("btnScan").disabled = true;
-  $("status").textContent = "Starting a fresh scan on GitHub…";
+  $("status").textContent = "Asking your laptop for a fresh MT5 scan…";
   try{
     const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/workflows/scan.yml/dispatches`, {
       method:"POST", headers:{"Authorization":"Bearer " + tok, "Accept":"application/vnd.github+json", "Content-Type":"application/json"},
@@ -188,15 +314,22 @@ async function scanNow(){
       throw new Error(r.status === 401 || r.status === 403 || r.status === 404 ? "token rejected - check it has Actions: Read and write for " + repo : "GitHub said " + r.status + " " + t.slice(0,120));
     }
     const t0 = Date.now();
-    while (Date.now() - t0 < 7*60*1000){
+    let got = false;
+    while (Date.now() - t0 < 8*60*1000){
       const sec = Math.round((Date.now()-t0)/1000);
-      $("status").textContent = `Scanning… ${sec}s (usually 1–3 min)`;
-      await new Promise(res => setTimeout(res, 15000));
-      const d = await load(true);
-      if (d && d.generated_utc && d.generated_utc !== before){ $("status").textContent = "Fresh scan loaded."; setTimeout(()=>$("status").textContent="", 4000); break; }
-      if (d && d.error && d.error.includes("FAILED") && (!before || d.generated_utc === before)) { /* keep waiting a bit; failure message may be from this run */ }
+      $("status").textContent = sec < 200
+        ? `Waiting for your laptop… ${sec}s (usually under 1 min; if the laptop is off, the cloud backup scans after 3 min)`
+        : `Laptop didn't answer – cloud backup scan running… ${sec}s`;
+      await new Promise(res => setTimeout(res, 10000));
+      const d = await load(true, true);
+      if (d && d.generated_utc && d.generated_utc !== before && new Date(d.generated_utc).getTime() > t0 - 60000){
+        got = true;
+        $("status").textContent = d.source === "laptop" ? "Fresh laptop MT5 scan loaded ✓" : "Fresh cloud backup scan loaded (laptop not available).";
+        setTimeout(()=>$("status").textContent="", 6000);
+        break;
+      }
     }
-    if (data && data.generated_utc === before) $("status").textContent = "No new scan yet - GitHub may be busy. Tap ⟳ in a minute.";
+    if (!got) $("status").textContent = "No new scan yet - GitHub may be busy. Tap ⟳ in a minute.";
   }catch(e){
     $("status").textContent = "Scan now failed: " + e.message;
   }finally{ $("btnScan").disabled = false; }
@@ -207,13 +340,15 @@ $("btnSet").onclick = openSettings;
 $("tokClose").onclick = () => $("modal").classList.remove("show");
 $("tokSave").onclick = () => { const v = $("tok").value.trim(); if (v) store("ghToken", v); $("modal").classList.remove("show"); $("status").textContent = v ? "Token saved on this phone." : ""; };
 $("tokClear").onclick = () => { store("ghToken", null); $("tok").value=""; $("modal").classList.remove("show"); $("status").textContent = "Token removed."; };
-$("btnRefresh").onclick = () => { $("status").textContent = "Refreshing…"; load(false).then(d => { if (d) $("status").textContent = ""; }); };
+$("btnRefresh").onclick = () => { $("status").textContent = "Refreshing…"; load(false, true).then(d => { if (d) $("status").textContent = ""; }); };
 $("btnScan").onclick = scanNow;
 
-load(false);
-setInterval(() => { if (document.visibilityState === "visible") load(true); }, 60000);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(true); });
-setInterval(render, 30000);
+setTab(store("tab") || "plan");
+load(false, true);
+let tick = 0;
+setInterval(() => { if (document.visibilityState === "visible") load(true, (++tick % 3) === 0); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(true, true); });
+setInterval(renderHeader, 30000);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>

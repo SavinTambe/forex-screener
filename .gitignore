@@ -4,3 +4,5 @@ output/*
 !output/backtest_results.json
 twelvedata_key.txt
 email_settings.ini
+github_token.txt
+output/phone_sync/

@@ -4,7 +4,10 @@ on:
   schedule:
     # every 10 min, Mon-Fri, 02:00-16:50 UTC = 07:30-22:20 IST (covers all 3 setups in winter and summer)
     - cron: "*/10 2-16 * * 1-5"
-  workflow_dispatch:   # the app's "Scan now" button
+  workflow_dispatch:   # the app's "Scan now" button (the laptop answers it; cloud scans only if the laptop doesn't)
+  push:                # the laptop uploaded a new MT5 scan -> publish it
+    branches: [main]
+    paths: ["data/laptop.json"]
 
 permissions:
   contents: read
@@ -18,7 +21,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -38,6 +41,7 @@ jobs:
       - name: Scan
         env:
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python cloud_run.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
