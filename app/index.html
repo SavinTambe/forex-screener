@@ -10,95 +10,110 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1420;--panel:#171e2e;--panel2:#121828;--line:#273149;--txt:#e6ebf5;--mut:#93a0ba;--buy:#1f9d6b;--sell:#d6455d;--wait:#d99a2b;--done:#4b6fb5;--link:#8fb4ff}
+:root{--bg:#0D1117;--panel:#161B22;--line:#2A313C;--txt:#F0F3F6;--body:#B8C1CC;--mut:#9AA4B2;--org:#FF8A3D;--blu:#4DA3FF;--zone:#1F3A5C;--amb:#FFB020;--onacc:#0D1117;
+--sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--body);font:15px/1.45 var(--sans)}
 body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px 0}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:14px 16px 0}
 .top{display:flex;align-items:center;gap:8px}
-h1{font-size:18px;margin:0;flex:1}
-button{background:#22304a;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
-button.primary{background:#1f6f52;border-color:#1f9d6b}
+.brand{flex:1;min-width:0}
+.eb{font:700 11px/1 var(--mono);color:var(--org);text-transform:uppercase;letter-spacing:.06em}
+h1{font:700 21px/1.1 var(--sans);letter-spacing:-.02em;color:var(--txt);margin:5px 0 0}
+button{background:var(--panel);color:var(--txt);border:2px solid var(--line);border-radius:999px;padding:8px 12px;font:700 13px/1 var(--mono);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.primary{background:var(--org);border-color:var(--org);color:var(--onacc)}
+button.icon{padding:8px 9px}
 button:disabled{opacity:.5}
-.srcline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--mut)}
-.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
-.badge.laptop{background:#123d2c;color:#7fe0b5;border:1px solid #1f9d6b}
-.badge.cloud{background:#3d2c0c;color:#f3c878;border:1px solid var(--wait)}
-.badge.sim{background:#4a1520;color:#ff9bab}
-.age.old{color:#f3c878;font-weight:600}
-.status{font-size:13px;color:#f3c878;min-height:0;margin-top:4px}
+.srcline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font:500 11.5px/1.4 var(--mono);color:var(--mut)}
+.badge{font:700 11px/1 var(--mono);padding:6px 10px;border-radius:999px;white-space:nowrap;border:2px solid var(--line);text-transform:uppercase;letter-spacing:.03em;display:inline-flex;align-items:center;gap:5px}
+.badge svg.i{width:13px;height:13px;vertical-align:0}
+.badge.laptop{border-color:var(--blu);color:var(--blu)}
+.badge.cloud{border-color:var(--amb);color:var(--amb)}
+.badge.sim{border-color:var(--org);color:var(--org)}
+.age.old{color:var(--amb)}
+.status{font-size:13px;color:var(--amb);margin-top:6px}
 .status:empty{display:none}
-.tabs{display:flex;gap:4px;margin-top:8px}
-.tabs button{flex:1;border:none;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);padding:9px 4px;font-weight:600}
-.tabs button.on{color:var(--txt);border-bottom-color:#1f9d6b}
-.tabs .cnt{font-size:11px;background:#22304a;border-radius:10px;padding:1px 6px;margin-left:4px;color:var(--mut)}
-main{padding:10px 14px 40px;max-width:820px;margin:0 auto}
+.tabs{display:flex;gap:4px;margin-top:10px}
+.tabs button{flex:1;justify-content:center;white-space:nowrap;border:none;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);padding:11px 4px;font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.tabs button.on{color:var(--txt);border-bottom-color:var(--org)}
+.tabs .cnt{font-size:10.5px;border:2px solid var(--line);border-radius:999px;padding:2px 6px;color:var(--mut)}
+main{padding:12px 16px 40px;max-width:820px;margin:0 auto}
 main.wide{max-width:none}
-.banner{border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px}
-.banner.red{background:#4a1520;border:1px solid var(--sell)}
-.banner.amber{background:#3d2c0c;border:1px solid var(--wait)}
-.banner.blue{background:#14284a;border:1px solid var(--done)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
-.chips button{padding:5px 11px;font-size:13px;border-radius:20px}
-.chips button.on{background:#2c4a78;border-color:#4b6fb5}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:18px 0 4px}
-h2 small{text-transform:none;letter-spacing:0;font-weight:400}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
-.card.plan{border-color:#2f5d4b}
-.card.watch{border-style:dashed}
+.banner{border-radius:20px;padding:11px 14px;margin:10px 0;font-size:13.5px;background:var(--panel);border:2px solid var(--line);color:var(--txt)}
+.banner.red{border-color:var(--org)}
+.banner.amber{border-color:var(--amb)}
+.banner.blue{border-color:var(--blu)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.chips button{padding:7px 13px;font-size:12px}
+.chips button.on{border-color:var(--org);color:var(--org)}
+h2{font:700 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--org);margin:22px 0 4px}
+h2 small{color:var(--mut);font-weight:500}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:16px 16px 14px;margin:12px 0}
+.card.watch{opacity:.92}
 .ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sym{font-size:18px;font-weight:700}
-.side{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px}
-.side.BUY{background:#123d2c;color:#7fe0b5}.side.SELL{background:#4a1520;color:#ff9bab}
-.tag{font-size:11px;padding:2px 8px;border-radius:20px}
-.tag.green{background:#123d2c;color:#7fe0b5}.tag.amber{background:#3d2c0c;color:#f3c878}.tag.grey{background:#2a3146;color:#b5c0d6}
-.ch a{margin-left:auto;color:var(--link);font-size:13px;text-decoration:none}
-.sub{color:var(--mut);font-size:12px;margin:3px 0 9px}
-.act{font-weight:600;padding:9px 10px;border-radius:8px;background:var(--panel2);border-left:4px solid #5b6680}
-.act.buy{border-color:var(--buy);color:#7fe0b5}.act.sell{border-color:var(--sell);color:#ff9bab}
-.act.wait{border-color:var(--wait);color:#f3c878}.act.done{border-color:var(--done);color:#a9c1f0}.act.skip{color:var(--mut)}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.nums div{background:var(--panel2);border-radius:8px;padding:6px 8px;font-weight:600;font-variant-numeric:tabular-nums}
-.nums span{display:block;color:var(--mut);font-size:10.5px;font-weight:400;text-transform:uppercase}
-.note{color:var(--mut);font-size:12px;margin-top:7px}
-.news{color:#f3c878;font-size:13px;margin-top:7px}
-.more{margin-top:8px;font-size:13px}
-.more summary{cursor:pointer;color:var(--link);font-size:13px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:6px;font-size:12.5px}
-.kv b{color:var(--mut);font-weight:400;white-space:nowrap}
+.sym{font:700 21px/1 var(--mono);color:var(--txt);letter-spacing:-.02em}
+.side{font:700 11px/1 var(--mono);padding:6px 10px;border-radius:999px;color:var(--onacc)}
+.side.BUY{background:var(--blu)}.side.SELL{background:var(--org)}
+.tag{font:700 10.5px/1 var(--mono);padding:6px 10px;border-radius:999px;border:2px solid var(--line);color:var(--mut);text-transform:uppercase;letter-spacing:.02em}
+.tag.green{border-color:var(--blu);color:var(--blu)}.tag.amber{border-color:var(--amb);color:var(--amb)}
+.ch a{margin-left:auto;color:var(--blu);font:500 13px var(--sans);text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.ch a svg.i{width:14px;height:14px}
+.sub{color:var(--mut);font-size:12.5px;margin:8px 0 12px}
+.act{font-weight:700;padding:11px 12px;border-radius:12px;background:var(--bg);border-left:4px solid var(--line);color:var(--txt)}
+.act.buy{border-color:var(--blu);color:var(--blu)}.act.sell{border-color:var(--org);color:var(--org)}
+.act.wait{border-color:var(--amb);color:var(--amb)}.act.done{border-color:var(--mut)}.act.skip{color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.nums div{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 10px;font:700 15.5px/1.25 var(--mono);color:var(--txt)}
+.nums div.r{color:var(--org)}.nums div.t{color:var(--blu)}
+.nums span{display:block;color:var(--mut);font:400 11.5px/1.4 var(--sans);margin-bottom:2px}
+.note{color:var(--mut);font-size:12.5px;margin-top:8px}
+.news{color:var(--amb);font-size:13px;margin-top:8px}
+.more{margin-top:10px;font-size:13px}
+.more summary{cursor:pointer;color:var(--blu);font:700 11.5px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:8px;font:500 12px/1.45 var(--mono);color:var(--txt)}
+.kv b{color:var(--mut);font:400 12.5px var(--sans);white-space:nowrap}
 .empty{color:var(--mut);padding:10px 0}
-.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:calc(100vh - 210px)}
-table.full{border-collapse:separate;border-spacing:0;font-size:12.5px;white-space:nowrap}
-table.full th{position:sticky;top:0;background:#1d2539;color:var(--mut);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);cursor:pointer;z-index:2}
-table.full td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-table.full td.a{white-space:normal;min-width:200px;font-weight:600}
-table.full td.a.buy{color:#7fe0b5}table.full td.a.sell{color:#ff9bab}table.full td.a.wait{color:#f3c878}table.full td.a.done{color:#a9c1f0}table.full td.a.skip{color:var(--mut)}
-table.full td.n{white-space:normal;min-width:260px;color:var(--mut)}
-table.full tr.plan td:first-child{box-shadow:inset 3px 0 0 #1f9d6b}
-table.full a{color:var(--link)}
-table.small{border-collapse:collapse;width:100%;font-size:13px}table.small td{padding:4px 2px;border-bottom:1px solid var(--line)}
-footer{color:var(--mut);font-size:12px;margin-top:20px}
-footer a{color:var(--link)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9}
+.tw{overflow:auto;border:2px solid var(--line);border-radius:20px;max-height:calc(100vh - 230px)}
+table.full{border-collapse:separate;border-spacing:0;font:500 12px/1.4 var(--mono);white-space:nowrap;color:var(--txt)}
+table.full th{position:sticky;top:0;background:var(--panel);color:var(--mut);text-align:left;padding:9px 10px;border-bottom:2px solid var(--line);cursor:pointer;z-index:2;font:700 10.5px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+table.full td{padding:8px 10px;border-bottom:2px solid var(--line)}
+table.full td.a{white-space:normal;min-width:200px;font:700 13px/1.4 var(--sans)}
+table.full td.w{font-family:var(--sans);color:var(--body)}
+table.full td.r{color:var(--org)} table.full td.t{color:var(--blu)}
+table.full td.a.buy{color:var(--blu)}table.full td.a.sell{color:var(--org)}table.full td.a.wait{color:var(--amb)}table.full td.a.skip{color:var(--mut)}
+table.full td.n{white-space:normal;min-width:260px;color:var(--mut);font-family:var(--sans)}
+table.full tr.plan td:first-child{box-shadow:inset 4px 0 0 var(--org)}
+table.full a{color:var(--blu);font-family:var(--sans);text-decoration:none}
+table.small{border-collapse:collapse;width:100%;font-size:13px}table.small td{padding:6px 2px;border-bottom:2px solid var(--line)}
+table.small td:not(:first-child){font-family:var(--mono)}
+footer{color:var(--mut);font-size:12.5px;margin-top:26px;border-top:2px solid var(--line);padding-top:14px}
+footer a{color:var(--blu);text-decoration:none}
+footer details summary{cursor:pointer;color:var(--blu);font:700 11.5px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px}
+.foot b{font:700 12.5px var(--mono);color:var(--txt)}
+.modal{position:fixed;inset:0;background:rgba(13,17,23,.85);display:none;align-items:center;justify-content:center;z-index:9}
 .modal.show{display:flex}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;width:min(92vw,480px)}
-.box input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b1020;color:var(--txt);margin:8px 0}
+.box{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:20px;width:min(92vw,480px);color:var(--txt)}
+.box input{width:100%;padding:11px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--txt);margin:8px 0;font-family:var(--mono)}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <h1>Forex Screener</h1>
-    <button id="btnRefresh" title="Reload the latest scan">⟳</button>
-    <button id="btnScan" class="primary">▶ Scan now</button>
-    <button id="btnSet" title="Settings">⚙</button>
+    <div class="brand"><div class="eb">@fyisavin_fx</div><h1>Forex Screener</h1></div>
+    <button id="btnRefresh" class="icon" title="Reload the latest scan" aria-label="Reload"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+    <button id="btnScan" class="primary"><svg class="i" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg>Scan now</button>
+    <button id="btnSet" class="icon" title="Settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="srcline" id="srcline">Loading…</div>
   <div class="status" id="status"></div>
   <div class="tabs">
     <button data-tab="plan" class="on">Plan<span class="cnt" id="cPlan"></span></button>
-    <button data-tab="all">All setups<span class="cnt" id="cAll"></span></button>
+    <button data-tab="all">Setups<span class="cnt" id="cAll"></span></button>
     <button data-tab="table">Table</button>
   </div>
 </header>
@@ -111,7 +126,8 @@ footer a{color:var(--link)}
     <p>Enter only on a 5-minute candle <b>close</b> beyond the entry. Set stop and target at once. Lots / Risk / Reward are shown for 0.01 lot.</p>
     <details><summary>Sessions &amp; news today</summary><div id="sess"></div></details>
     <p id="src"></p>
-    <p><a href="dashboard.html" target="_blank">Open full dashboard</a> · Educational tool, not investment advice.</p>
+    <p><a href="dashboard.html" target="_blank">Open full dashboard</a></p>
+    <div class="foot"><b>@fyisavin_fx</b><span>Not financial advice. Trading carries risk.</span></div>
   </footer>
 </main>
 
@@ -162,14 +178,14 @@ function kvBlock(r){
 function card(r){
   const a = r.Action || "";
   const nums = r.Entry ? `<div class="nums">
-      <div><span>Entry</span>${esc(r.Entry)}</div><div><span>Stop</span>${esc(r.Stop)}</div><div><span>Target</span>${esc(r.Target)}</div>
-      <div><span>Lots</span>${esc(r.Lots||"-")}</div><div><span>Risk</span>${r["Risk $"]?"$"+esc(r["Risk $"]):"-"}</div><div><span>Reward</span>${r["Reward $"]?"$"+esc(r["Reward $"]):"-"}</div></div>` : "";
+      <div><span>Entry</span>${esc(r.Entry)}</div><div class="r"><span>Stop</span>${esc(r.Stop)}</div><div class="t"><span>Target</span>${esc(r.Target)}</div>
+      <div><span>Lots</span>${esc(r.Lots||"-")}</div><div class="r"><span>Risk</span>${r["Risk $"]?"$"+esc(r["Risk $"]):"-"}</div><div class="t"><span>Reward</span>${r["Reward $"]?"$"+esc(r["Reward $"]):"-"}</div></div>` : "";
   const news = String(r.News||"").startsWith("⚠") ? `<div class="news">${esc(r.News)}</div>` : "";
   const notes = (r.Notes||"").split("; ").filter(n => /^(Move stop|Time exit|Narrow|Stop already)/.test(n)).map(n => `<div class="note">${esc(n)}</div>`).join("");
   const side = r.Side ? `<span class="side ${esc(r.Side)}">${esc(r.Side)}</span>` : "";
   return `<div class="card ${r.plan?"plan":"watch"}">
-    <div class="ch"><span class="sym">${esc(r.Symbol)}</span>${side}<span class="tag ${esc(r.tag_color)}">${r.plan?"★ ":""}${esc(r.tag)}</span>
-      <a href="${esc(r.Chart)}" target="_blank" rel="noopener">chart ↗</a></div>
+    <div class="ch"><span class="sym">${esc(r.Symbol)}</span>${side}<span class="tag ${esc(r.tag_color)}">${r.plan?"Plan · ":""}${esc(r.tag)}</span>
+      <a href="${esc(r.Chart)}" target="_blank" rel="noopener">Chart <svg class="i" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
     <div class="sub">${esc(r.Setup)} · ${esc(r["Window (IST)"])}${r.variant?"<br>"+esc(r.variant):""}</div>
     <div class="act ${cls(a)}">${esc(a)}</div>${nums}${news}${notes}${kvBlock(r)}</div>`;
 }
@@ -189,26 +205,31 @@ function tableHtml(rows){
       return (!isNaN(na) && !isNaN(nb) ? na - nb : String(a).localeCompare(String(b))) * sortDir;
     });
   }
-  const head = cols.map(c => `<th data-col="${esc(c)}">${esc(c)}${sortCol===c?(sortDir>0?" ▲":" ▼"):""}</th>`).join("");
+  const head = cols.map(c => `<th data-col="${esc(c)}">${esc(c)}${sortCol===c?(sortDir>0?" ↑":" ↓"):""}</th>`).join("");
   const body = rs.map(r => `<tr class="${r.plan?"plan":""}">${cols.map(c => {
     let v = r[c] ?? "";
-    if (c === "Setup") v = (r.plan ? "★ " : "") + v;
+    if (c === "Setup") v = (r.plan ? "Plan · " : "") + v;
+    if (c === "Stop" || c === "Risk $") return `<td class="r">${esc(v)}</td>`;
+    if (c === "Target" || c === "Reward $") return `<td class="t">${esc(v)}</td>`;
+    if (["Setup","Window (IST)","M15 trend","News","Status"].includes(c)) return `<td class="w">${esc(v)}</td>`;
     if (c === "Chart") return `<td><a href="${esc(v)}" target="_blank" rel="noopener">TradingView</a></td>`;
     if (c === "Action") return `<td class="a ${cls(v)}">${esc(v)}</td>`;
     if (c === "Notes") return `<td class="n">${esc(v)}</td>`;
     return `<td>${esc(v)}</td>`;
   }).join("")}</tr>`).join("");
   return `<div class="tw"><table class="full"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
-    <p class="note">Same columns and order as the laptop's "All setups" table. ★ = plan setup (tested edge). Tap a column name to sort. Scroll sideways for more columns.</p>`;
+    <p class="note">Same columns and order as the laptop's "All setups" table. Orange edge = plan setup (tested edge). Tap a column name to sort. Scroll sideways for more columns.</p>`;
 }
 
 function renderHeader(){
   if (!data) return;
   const src = data.source || (/^MT5/.test(data.data_src||"") ? "laptop" : /Twelve/.test(data.data_src||"") ? "cloud" : "sim");
   const am = ageMin(data.generated_utc);
-  const badge = src === "laptop" ? `<span class="badge laptop">🖥 Laptop MT5</span>`
-              : src === "cloud" ? `<span class="badge cloud">☁ Cloud backup – may differ from laptop</span>`
-              : `<span class="badge sim">SIMULATED</span>`;
+  const lap = '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>';
+  const cld = '<svg class="i" viewBox="0 0 24 24"><path d="M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 4 4 0 0 1 17.5 19z"/></svg>';
+  const badge = src === "laptop" ? `<span class="badge laptop">${lap}Laptop MT5</span>`
+              : src === "cloud" ? `<span class="badge cloud">${cld}Cloud backup · may differ</span>`
+              : `<span class="badge sim">Simulated</span>`;
   $("srcline").innerHTML = data.generated_ist
     ? `${badge}<span>${esc(data.mode||"")} · ${esc(data.session||"")}</span><span>scan ${esc(data.generated_ist)} <span class="age ${am>20?"old":""}">(${ageText(data.generated_utc)})</span></span>`
     : "No scan yet";
@@ -223,7 +244,7 @@ function render(){
   if (data.error) b += `<div class="banner red">${esc(data.error)}</div>`;
   if (data.note) b += `<div class="banner amber">${esc(data.note)}</div>`;
   if (src === "cloud") b += `<div class="banner amber">Laptop not available (${esc(data.laptop_status || "no recent laptop scan")}). This is a cloud scan with Twelve Data prices — trades can differ from your laptop/MT5. Check levels on your MT5 chart.</div>`;
-  else if (am > 20 && data.generated_utc) b += `<div class="banner amber">This scan is ${esc(ageText(data.generated_utc))}. Tap ▶ Scan now for a fresh one.</div>`;
+  else if (am > 20 && data.generated_utc) b += `<div class="banner amber">This scan is ${esc(ageText(data.generated_utc))}. Tap Scan now for a fresh one.</div>`;
   (data.banners||[]).forEach(t => { if (!/^Cloud data/.test(t)) b += `<div class="banner ${/STOP|FAILED|ERROR|SIMULATED/.test(t)?"red":/windows have closed/.test(t)?"blue":"amber"}">${esc(t)}</div>`; });
   $("banners").innerHTML = b;
 
@@ -231,14 +252,14 @@ function render(){
   const plan = rows.filter(r => r.plan), watch = rows.filter(r => !r.plan);
   $("cPlan").textContent = plan.length; $("cAll").textContent = rows.length;
 
-  $("tab-plan").innerHTML = (plan.map(card).join("") || `<p class="empty">No plan setups in this scan.</p>`)
+  $("tab-plan").innerHTML = `<h2>01 — Today's plan <small>${plan.length}</small></h2>` + (plan.map(card).join("") || `<p class="empty">No plan setups in this scan.</p>`)
     + (watch.length ? `<p class="note">${watch.length} more setups without a tested edge are under <b>All setups</b>.</p>` : "");
 
   const f = r => symF === "ALL" || r.Symbol === symF;
   const fp = plan.filter(f), fw = watch.filter(f);
   $("tab-all").innerHTML = chips(rows)
-    + (fp.length ? `<h2>★ Plan – tested edge <small>(${fp.length})</small></h2>` + fp.map(card).join("") : "")
-    + (fw.length ? `<h2>Watch only – no tested edge <small>(${fw.length})</small></h2><p class="note">Shown for information, exactly as on the laptop. The back-test found no reliable profit in these, so paper-trade only.</p>` + fw.map(card).join("") : "")
+    + (fp.length ? `<h2>01 — Plan · tested edge <small>${fp.length}</small></h2>` + fp.map(card).join("") : "")
+    + (fw.length ? `<h2>02 — Watch only · no tested edge <small>${fw.length}</small></h2><p class="note">Shown for information, exactly as on the laptop. The back-test found no reliable profit in these, so paper-trade only.</p>` + fw.map(card).join("") : "")
     + (!fp.length && !fw.length ? `<p class="empty">No setups.</p>` : "");
 
   $("tab-table").innerHTML = chips(rows) + tableHtml(rows.filter(f));
@@ -300,7 +321,7 @@ async function load(quiet, withLaptop){
 
 async function scanNow(){
   const tok = store("ghToken");
-  if (!tok){ openSettings(); $("status").textContent = "Add your GitHub token first (⚙)."; return; }
+  if (!tok){ openSettings(); $("status").textContent = "Add your GitHub token first (settings button)."; return; }
   const {owner, repo} = repoInfo();
   const before = data && data.generated_utc;
   $("btnScan").disabled = true;
@@ -324,12 +345,12 @@ async function scanNow(){
       const d = await load(true, true);
       if (d && d.generated_utc && d.generated_utc !== before && new Date(d.generated_utc).getTime() > t0 - 60000){
         got = true;
-        $("status").textContent = d.source === "laptop" ? "Fresh laptop MT5 scan loaded ✓" : "Fresh cloud backup scan loaded (laptop not available).";
+        $("status").textContent = d.source === "laptop" ? "Fresh laptop MT5 scan loaded." : "Fresh cloud backup scan loaded (laptop not available).";
         setTimeout(()=>$("status").textContent="", 6000);
         break;
       }
     }
-    if (!got) $("status").textContent = "No new scan yet - GitHub may be busy. Tap ⟳ in a minute.";
+    if (!got) $("status").textContent = "No new scan yet - GitHub may be busy. Tap refresh in a minute.";
   }catch(e){
     $("status").textContent = "Scan now failed: " + e.message;
   }finally{ $("btnScan").disabled = false; }

@@ -1597,55 +1597,72 @@ def render_html(ctx, rows):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forex Screener - {e(ctx['mode'])} - {e(ctx['now_ist'])}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{{--bg:#0f1420;--panel:#171e2e;--line:#273149;--txt:#e6ebf5;--mut:#93a0ba;--buy:#1f9d6b;--sell:#d6455d;--wait:#d99a2b;--skip:#5b6680;--done:#4b6fb5}}
-*{{box-sizing:border-box}} body{{margin:0;font:14px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}}
-header{{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}}
-h1{{margin:0;font-size:20px}} h2{{font-size:16px;margin:22px 0 8px}} .mut{{color:var(--mut)}}
-main{{padding:0 24px 40px}}
-.cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:16px}}
-.card{{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}}
-.card .k{{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}} .card .v{{font-size:19px;font-weight:600;margin:2px 0}} .card .s{{color:var(--mut);font-size:12px}}
-.banner{{margin-top:12px;padding:10px 14px;border-radius:8px;font-weight:600}} .banner.red{{background:#4a1520;border:1px solid #d6455d}} .banner.amber{{background:#3d2c0c;border:1px solid #d99a2b}} .banner.blue{{background:#14284a;border:1px solid #4b6fb5}}
-.grid2{{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}} @media(max-width:900px){{.grid2{{grid-template-columns:1fr}}}}
-.box{{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px}} .box ul,.box ol{{margin:6px 0;padding-left:20px}}
-.tw{{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:75vh}}
-table{{border-collapse:collapse;width:100%}} th,td{{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}}
-#t td:nth-child(1){{white-space:normal;min-width:330px;max-width:460px}} #t td:nth-child(25),#t td:nth-child(26){{white-space:normal;min-width:260px}}
-th{{position:sticky;top:0;background:#1d2538;cursor:pointer;font-size:12px;color:var(--mut)}} th:hover{{color:var(--txt)}}
-tr:hover td{{background:#1b2336}}
-.act{{font-weight:600;border-left:4px solid var(--skip)}} .act.buy{{border-color:var(--buy);color:#7fe0b5}} .act.sell{{border-color:var(--sell);color:#ff9bab}}
-.act.wait{{border-color:var(--wait);color:#f3c878}} .act.done{{border-color:var(--done);color:#a9c1f0}} .act.skip{{color:var(--mut)}} .act.lock{{border-color:var(--sell);color:var(--mut)}}
-td.warn{{color:#f3c878;white-space:normal}} a{{color:#8fb4ff}}
-.small td{{white-space:normal}} code{{background:#0b0f18;padding:1px 5px;border-radius:4px}}
-footer{{color:var(--mut);font-size:12px;padding:16px 24px;border-top:1px solid var(--line)}}
-.strip{{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}} .strip div{{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;font-size:16px}}
-.strip span,.nums span{{display:block;color:var(--mut);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.04em}}
-.scards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-top:14px}}
-.scard{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}} .scard.dim{{opacity:.6}}
-.sh{{display:flex;align-items:center;gap:8px;font-size:18px}} .sh a{{margin-left:auto;font-size:13px}} .sm{{color:var(--mut);font-size:12px;margin:4px 0 10px}}
-.tag{{font-size:11px;padding:2px 8px;border-radius:20px}} .tag.green{{background:#123d2c;color:#7fe0b5}} .tag.grey{{background:#2a3146;color:var(--mut)}} .tag.amber{{background:#3d2c0c;color:#f3c878}}
-.big{{font-size:16px;padding:8px 10px;background:#121828;border-radius:6px}}
-.nums{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:16px;font-weight:600}}
-.nw{{margin-top:10px;color:#f3c878;font-size:13px}}
-details{{margin-top:26px}} summary{{cursor:pointer;color:#8fb4ff;font-weight:600;padding:8px 0}}
+:root{{--bg:#0D1117;--panel:#161B22;--line:#2A313C;--txt:#F0F3F6;--body:#B8C1CC;--mut:#9AA4B2;--org:#FF8A3D;--blu:#4DA3FF;--zone:#1F3A5C;--amb:#FFB020;
+--sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}}
+*{{box-sizing:border-box}} body{{margin:0;font:15px/1.45 var(--sans);background:var(--bg);color:var(--body)}}
+header{{padding:28px 32px 22px;border-bottom:2px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}}
+.eb{{font:700 12px/1 var(--mono);color:var(--org);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}}
+h1{{margin:0;font:700 30px/1.05 var(--sans);letter-spacing:-.02em;color:var(--txt)}}
+h2{{font:700 12px/1 var(--mono);color:var(--org);text-transform:uppercase;letter-spacing:.06em;margin:34px 0 12px}}
+.mut{{color:var(--mut)}} .hmeta{{font:500 12.5px/1.6 var(--mono);color:var(--mut)}}
+main{{padding:0 32px 40px;max-width:1500px}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;margin-top:16px}}
+.card{{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:16px 18px}}
+.card .k{{color:var(--mut);font-size:13px}} .card .v{{font:700 20px/1.3 var(--mono);color:var(--txt);margin:4px 0}} .card .s{{color:var(--mut);font-size:12.5px}}
+.banner{{margin-top:14px;padding:12px 16px;border-radius:20px;background:var(--panel);border:2px solid var(--line);color:var(--txt);font-weight:500}}
+.banner.red{{border-color:var(--org)}} .banner.amber{{border-color:var(--amb)}} .banner.blue{{border-color:var(--blu)}}
+.grid2{{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}} @media(max-width:900px){{.grid2{{grid-template-columns:1fr}}}}
+.box{{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:14px 20px}} .box ul,.box ol{{margin:6px 0;padding-left:20px}} .box li{{margin:4px 0}}
+.box b{{color:var(--txt)}}
+.tw{{overflow:auto;border:2px solid var(--line);border-radius:20px;max-height:75vh}}
+table{{border-collapse:collapse;width:100%}} th,td{{padding:9px 11px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}}
+#t td{{font:500 13px/1.45 var(--mono);color:var(--txt)}}
+#t td:nth-child(1){{white-space:normal;min-width:330px;max-width:460px;font-family:var(--sans);font-size:14px}}
+#t td:nth-child(3),#t td:nth-child(4),#t td:nth-child(25),#t td:nth-child(26){{font-family:var(--sans);color:var(--body)}}
+#t td:nth-child(6),#t td:nth-child(9){{color:var(--org)}} #t td:nth-child(7),#t td:nth-child(11){{color:var(--blu)}}
+#t td:nth-child(25),#t td:nth-child(26){{white-space:normal;min-width:260px}}
+th{{position:sticky;top:0;background:var(--panel);cursor:pointer;font:700 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}} th:hover{{color:var(--txt)}}
+tr:hover td{{background:#131820}}
+.act{{font-weight:700;border-left:4px solid var(--line)}} .act.buy{{border-color:var(--blu);color:var(--blu)}} .act.sell{{border-color:var(--org);color:var(--org)}}
+.act.wait{{border-color:var(--amb);color:var(--amb)}} .act.done{{border-color:var(--mut);color:var(--txt)}} .act.skip{{color:var(--mut)}} .act.lock{{border-color:var(--org);color:var(--mut)}}
+#t td.act.buy{{color:var(--blu)}} #t td.act.sell{{color:var(--org)}} #t td.act.wait{{color:var(--amb)}} #t td.act.skip,#t td.act.lock{{color:var(--mut)}}
+td.warn{{color:var(--amb)!important;white-space:normal}} a{{color:var(--blu);text-decoration:none}} a:hover{{text-decoration:underline}}
+.small td{{white-space:normal}} .small td,.small th{{border-bottom-width:1px}} code{{font-family:var(--mono);background:var(--bg);padding:1px 6px;border-radius:6px}}
+footer{{color:var(--mut);font-size:13px;padding:18px 32px;border-top:2px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}}
+footer .h{{font:700 13px var(--mono);color:var(--txt)}}
+.strip{{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}} .strip div{{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:12px 20px;font:700 17px/1.3 var(--sans);color:var(--txt)}}
+.strip span,.nums span{{display:block;color:var(--mut);font:400 12.5px/1.4 var(--sans);margin-bottom:2px}}
+.scards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px;margin-top:20px}}
+.scard{{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:22px 24px}} .scard.dim{{opacity:.7}}
+.sh{{display:flex;align-items:center;gap:10px;font:700 22px var(--mono);color:var(--txt)}} .sh a{{margin-left:auto;font:500 13px var(--sans)}} .sm{{color:var(--mut);font-size:13px;margin:6px 0 14px}}
+.tag{{font:700 11px/1 var(--mono);padding:6px 11px;border-radius:999px;border:2px solid var(--line);color:var(--mut);text-transform:uppercase;letter-spacing:.03em}}
+.tag.green{{border-color:var(--blu);color:var(--blu)}} .tag.grey{{color:var(--mut)}} .tag.amber{{border-color:var(--amb);color:var(--amb)}}
+.big{{font-size:16px;padding:12px 14px;background:var(--bg);border-radius:12px}}
+.nums{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;font:700 18px/1.3 var(--mono);color:var(--txt)}}
+.nums div{{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px}}
+.nums div:nth-child(2),.nums div:nth-child(5){{color:var(--org)}} .nums div:nth-child(3),.nums div:nth-child(6){{color:var(--blu)}}
+.nw{{margin-top:12px;color:var(--amb);font-size:13px}}
+details{{margin-top:30px}} summary{{cursor:pointer;color:var(--blu);font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:10px 0}}
 </style></head><body>
-<header><div><h1>Forex Intraday Screener - EURUSD · GBPUSD · XAUUSD</h1>
-<div class="mut">{e(ctx['now_ist'])} &nbsp;|&nbsp; London {e(ctx['now_ldn'])} &nbsp;|&nbsp; New York {e(ctx['now_ny'])} &nbsp;|&nbsp; Trading day: {e(ctx['trade_day'])}</div></div>
-<div class="mut">Data: {e(ctx['data_src'])}<br>DXY: {e(ctx['dxy_src'])}</div></header>
+<header><div><div class="eb">01 — Intraday screener · {e(ctx['mode'])}</div><h1>EURUSD · GBPUSD · XAUUSD</h1>
+<div class="hmeta" style="margin-top:10px">{e(ctx['now_ist'])} · London {e(ctx['now_ldn'])} · New York {e(ctx['now_ny'])} · Trading day {e(ctx['trade_day'])}</div></div>
+<div class="hmeta">Data: {e(ctx['data_src'])}<br>DXY: {e(ctx['dxy_src'])}</div></header>
 <main>
 {banners}
 <div class="strip"><div><span>Mode</span>{e(ctx['mode'])}</div>{ctx['risk_strip']}<div><span>Today</span>{ctx['today_txt']}</div></div>
 <div class="scards">{simple_html}</div>
 <div class="mut" style="margin-top:10px">Enter only on a 5-minute candle CLOSE beyond the entry · set stop &amp; target at once{ctx['loss_rule_txt']}.</div>
 
-<details><summary>Show details - all setups, rules, sessions, news, column help</summary>
+<details><summary>Show details — all setups, rules, sessions, news, column help</summary>
 <div class="cards">{cards}</div>
-<h2>All setups (click a column header to sort)</h2>
+<h2>02 — All setups · click a column to sort</h2>
 <div class="tw"><table id="t"><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>
 
 <div class="grid2">
-<div><h2>Rules (read before every trade)</h2><div class="box"><ol>
+<div><h2>03 — Rules · read before every trade</h2><div class="box"><ol>
 <li>Only enter on a <b>5-minute candle CLOSE</b> beyond the trigger - not on a wick. No entries in the first 15 minutes of the Frankfurt/London open (07:00-07:15 London).</li>
 <li>Place the <b>stop and target immediately</b> when you enter. Never widen a stop.</li>
 {ctx['risk_rules_html']}
@@ -1654,7 +1671,7 @@ details{{margin-top:26px}} summary{{cursor:pointer;color:#8fb4ff;font-weight:600
 <li>Avoid new entries 30 min before/after a ⚠ high-impact event. Close anything still open by the setup's exit time ({e(ctx['exit_note'])}).</li>
 <li>Prop rules ({e(ctx['prop_note'])}) override this screener.</li>
 </ol></div>
-<h2>Formulas</h2><div class="box small"><ul>
+<h2>04 — Formulas</h2><div class="box small"><ul>
 <li><b>Buffer</b> = spread + {BUFFER_M15_ATR_FRAC} × M15 ATR. <b>BUY trigger</b> = range high + buffer. <b>SELL trigger</b> = range low − buffer.</li>
 <li><b>Stop</b> = other side of the range ∓ spread. <b>Target</b> = entry ± R-multiple × (entry − stop). <b>Max hold</b>: {f"close at market {MAX_HOLD_MIN} min after entry" if MAX_HOLD_MIN else "none - hold to stop, target or setup exit time"}.</li>
 <li><b>Lots</b> = Risk $ ÷ (stop distance in price × $ per 1.0 move per lot + commission per lot), rounded down to 0.01. Commission: $4/lot round turn on EURUSD/GBPUSD; gold 0.002% of value (≈ $8/lot at $4,000).</li>
@@ -1662,16 +1679,15 @@ details{{margin-top:26px}} summary{{cursor:pointer;color:#8fb4ff;font-weight:600
 <li>XAUUSD: 1 lot = 100 oz → $100 per $1.00 move ($10 per 'pip' of $0.10). Example: $25 risk, $6.00 stop → 25 ÷ (6 × 100) = 0.04 lots.</li>
 <li>Lots are also capped so margin ≤ {MARGIN_USE_MAX:.0%} of the account at the leverage set in CONFIG.</li>
 </ul></div></div>
-<div><h2>Sessions for {e(ctx['trade_day'])} (IST)</h2><div class="box"><table class="small"><tr><th>Session</th><th>Start</th><th>End</th></tr>{sess}</table>
+<div><h2>05 — Sessions · {e(ctx['trade_day'])} · IST</h2><div class="box"><table class="small"><tr><th>Session</th><th>Start</th><th>End</th></tr>{sess}</table>
 <div class="mut" style="margin-top:6px">UK and US daylight saving are handled automatically.</div></div>
-<h2>News - {e(ctx['trade_day'])}</h2><div class="box"><ul>{news}</ul><div class="mut">{e(ctx['news_note'])}</div></div></div>
+<h2>06 — News · {e(ctx['trade_day'])}</h2><div class="box"><ul>{news}</ul><div class="mut">{e(ctx['news_note'])}</div></div></div>
 </div>
 
-<h2>What every column means</h2><div class="box"><table class="small">{helpt}</table></div>
+<h2>07 — What every column means</h2><div class="box"><table class="small">{helpt}</table></div>
 </details>
 </main>
-<footer>Educational tool only - not investment advice. Prices from your broker's MT5 feed (bid). Back-test results are not a guarantee.
-Paper trade at least 20 sessions before using real money. Generated {e(ctx['now_ist'])}.</footer>
+<footer><span class="h">@fyisavin_fx</span><span>Not financial advice. Trading carries risk. Back-test results are not a guarantee — paper trade at least 20 sessions first.</span><span style="font-family:var(--mono)">{e(ctx['now_ist'])}</span></footer>
 <script>
 let dir={{}};
 function sortT(n){{const t=document.getElementById('t'),b=t.tBodies[0],r=[...b.rows];dir[n]=!dir[n];
