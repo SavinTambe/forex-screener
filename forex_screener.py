@@ -1746,6 +1746,7 @@ def main():
     ap.add_argument("--json", help="also write a JSON summary for the phone app to this path")
     ap.add_argument("--outdir", help="write dashboard/CSV to this folder instead of output/ (used by phone sync)")
     ap.add_argument("--no-history", action="store_true", help="don't save a copy in output/history/")
+    ap.add_argument("--public", action="store_true", help="hide your MT5 balance and today's trades/P&L (phone page is public)")
     args = ap.parse_args()
     res_dir = os.path.abspath(args.outdir) if args.outdir else OUT_DIR
     os.makedirs(res_dir, exist_ok=True)
@@ -1856,6 +1857,8 @@ def main():
             banners.append(("blue", f"All entry windows have closed for today (last at {ist(last_entry_end)} IST). "
                                     "Manage open trades only; re-run after the NY close for tomorrow's plan."))
 
+    if args.public:     # phone page is public: no balance, no trades / P&L
+        account_live, deals = None, None
     dxy_bias, dxy_px, dxy_chg = dxy.bias_at(now_utc.value) if dxy is not None else ("n/a", np.nan, 0.0)
     cards = [
         ("Account", f"${account:,.0f}", f"{RISK_BASE} basis" + (f" | MT5 balance ${account_live.balance:,.2f}, equity ${account_live.equity:,.2f}" if account_live else "")),
@@ -1884,7 +1887,10 @@ def main():
                           "<li>No $ risk rule: Lots, Risk $ and Reward $ are shown for <b>0.01 lot</b>. For 0.05 lot multiply them by 5, etc. "
                           "Decide your size before entering and keep it the same on every trade.</li>")
                          + (f"<li>Stop for the day after a loss of <b>${daily_loss_usd:.0f}</b>.</li>" if daily_loss_usd else "")),
-        today_txt=(f"{deals['trades']} trades, ${deals['pnl']:+.2f}" if deals else "-"),
+        today_txt=(f"{deals['trades']} trades, ${deals['pnl']:+.2f}" if deals else "-")
+                  + (' · <a href="journal/my_trades.html">My trades</a>'
+                     if not (args.public or args.email or args.outdir)
+                     and os.path.exists(os.path.join(OUT_DIR, "journal", "my_trades.html")) else ""),
         exit_note="16:00 London for London setups, 16:00 New York for NY setups",
         prop_note="daily/overall drawdown, news and weekend-holding rules of The5%ers",
     )

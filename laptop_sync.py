@@ -7,6 +7,8 @@ What it does, in a loop:
     result to your GitHub repo, so the phone app shows exactly what the laptop shows.
   * Any time: when you press "Scan now" in the phone app, it notices within ~20 seconds, runs a fresh
     MT5 scan and uploads it.
+  * Every minute (when MT5 is open): updates your trade journal, output/journal/my_trades.html. The journal
+    stays on the laptop - it is never uploaded. Uploaded scans hide your balance and today's P&L (--public).
 
 It never places orders and never touches your normal files: it writes to output/phone_sync/ only
 (not output/forex_dashboard.html, not output/history/), and it does not send emails.
@@ -47,6 +49,7 @@ STATE = os.path.join(OUT, "sync_state.json")
 PIDFILE = os.path.join(OUT, "sync.pid")
 IST = timezone(timedelta(hours=5, minutes=30))
 LOCK_PORT = 47613
+JOURNAL = True                          # keep output/journal/ (your MT5 trades) up to date - laptop only
 
 
 def log(msg):
@@ -136,7 +139,7 @@ def run_scan():
     if os.path.exists(jpath):
         os.replace(jpath, jpath + ".prev")
     cmd = [sys.executable, os.path.join(HERE, "forex_screener.py"), "--source", "MT5", "--no-open", "--no-history",
-           "--outdir", OUT, "--json", jpath]
+           "--outdir", OUT, "--json", jpath, "--public"]
     flags = 0x08000000 if os.name == "nt" else 0   # CREATE_NO_WINDOW
     try:
         p = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace",
@@ -248,6 +251,7 @@ def main():
     started = datetime.now(timezone.utc)
     log(f"phone sync started (scans {SCAN_FROM}-{SCAN_TO} IST Mon-Fri every {SCAN_EVERY_MIN} min + Scan now)")
     last_poll_err = 0
+    journal, last_journal, last_journal_err = None, 0.0, 0.0
     while True:
         try:
             now = datetime.now(timezone.utc)
@@ -268,7 +272,20 @@ def main():
                 if time.time() - last_poll_err > 1800:
                     log(f"could not check for Scan now requests: {ex}")
                     last_poll_err = time.time()
-            # 2) scheduled scan every 10 min (at :x5, 20 s after the 5-min candle closes)
+            # 2) trade journal (laptop only, never uploaded): check MT5 for new / closed trades every minute
+            if JOURNAL and time.time() - last_journal >= 60:
+                last_journal = time.time()
+                try:
+                    if journal is None:
+                        import journal as journal_mod
+                        journal = journal_mod.Journal()
+                    for ev in journal.update():
+                        log("journal: " + ev)
+                except Exception as ex:
+                    if time.time() - last_journal_err > 1800:
+                        log(f"journal: could not read MT5 trades: {ex}")
+                        last_journal_err = time.time()
+            # 3) scheduled scan every 10 min (at :x5, 20 s after the 5-min candle closes)
             now_ist = datetime.now(IST)
             last = st.get("last_scan_utc")
             age = (now - datetime.fromisoformat(last)).total_seconds() / 60 if last else 1e9
