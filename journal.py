@@ -330,8 +330,8 @@ def render(rs):
             verdict = f"need {30 - n2} more trades to judge"
         srows.append(f'<tr><td class="m w">{e(sym)}</td><td>{e(("Plan · " if plan else "") + setup)}</td>'
                      f'<td class="m">{n2}</td><td class="m w">{wr2:.0f}%</td><td class="m">{(bt + "%") if bt else "-"}</td>'
-                     f'<td class="m {"o" if rs2 < 0 else "b"}">{rs2:+.2f}</td>'
-                     f'<td class="m">{"" if avg2 is None else f"{avg2:+.2f}"}</td>'
+                     + (f'<td class="m {"o" if rs2 < 0 else "b"}">{rs2:+.2f}</td><td class="m">{avg2:+.2f}</td>' if avg2 is not None
+                        else '<td class="m mut">-</td><td class="m mut">-</td>') +
                      f'<td class="m {"o" if usd2 < 0 else "b"}">{usd2:+.2f}</td><td class="mut">{e(verdict)}</td></tr>')
     setup_html = ('<div class="tw"><table><thead><tr><th>Pair</th><th>Setup</th><th>Trades</th><th>Your win rate</th>'
                   '<th>Back-test win rate</th><th>Total R</th><th>Avg R</th><th>Total $</th><th>Verdict</th></tr></thead><tbody>'
@@ -381,7 +381,8 @@ footer b{{font:700 13px var(--mono);color:var(--txt)}}
 <h2>03 — Today · {e(now.strftime('%d %b'))}</h2>{table(tday, "No trades today yet.")}
 <h2>04 — By setup · your results vs the back-test</h2>
 <p class="mut">All closed trades so far: {na} trades, {wa} wins ({wra:.0f}%), {rsa:+.2f}R, ${usda:+.2f}. A fair comparison needs about 30 trades per setup.
-R = result ÷ the risk to your first stop loss (costs included). Trades without a stop loss show no R.</p>{setup_html}
+R = result ÷ the risk to your first stop loss (costs included). "-" in R means MT5 history did not keep the stop loss for those trades
+(older trades, or a stop added after entry); new trades are recorded with their stop while they are open, so R will fill in from now on.</p>{setup_html}
 <h2>05 — Last 30 days</h2>{day_html}
 <h2>06 — All trades</h2>{table(rs[:300], "No trades yet.")}
 <p class="mut">Full list: output/journal/trade_journal.csv (opens in Excel). The setup is matched by the time you opened the trade and your entry price;
